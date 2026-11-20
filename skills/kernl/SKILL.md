@@ -5,9 +5,13 @@ description: Use the user's self-hosted Kernl (MCP server "kernl") to read and c
 
 # Kernl
 
-Kernl is a self-hosted server that exposes the user's life data as MCP tools. Every
-tool name starts with `kernel_` (for example `kernel_tasks_create`). In Claude Code
-they appear prefixed by the server, e.g. `mcp__plugin_kernl_kernl__kernel_tasks_create`.
+Kernl is a self-hosted server that exposes the user's life data as MCP tools. The
+user connects it as an MCP server, normally named `kernl`. Every tool name starts
+with `kernel_` (for example `kernel_tasks_create`); in Claude Code they appear
+prefixed by the server, e.g. `mcp__kernl__kernel_tasks_create`.
+
+If no `kernel_` tools are available at all, Kernl is not connected yet: explain the
+setup in "When the connection fails" instead of answering from memory.
 
 ## Finding the right tool
 
@@ -50,12 +54,15 @@ the set differs per install. Do not guess names or arguments:
 
 ## When the connection fails
 
-- `Unauthorized` (-32001): the token is missing or wrong. The user must update the
-  "Kernl token" value in this plugin's settings. They can print it with
-  `kernl token` (Linux), `/Applications/Kernl.app/Contents/MacOS/kernl token`
-  (macOS) or from `%LOCALAPPDATA%\Kernl\data\.kernel-auth-token` (Windows). Never ask
-  the user to paste the token into the chat.
-- Connection refused: Kernl is not running, or it is not at
-  `http://localhost:3086/mcp`. For another host or port the user adds Kernl as their
-  own MCP server.
+- No Kernl tools at all: the MCP server is not configured. In Claude Code the user
+  adds it with `claude mcp add --transport http --scope user kernl <url> --header
+  "Authorization: Bearer <token>"`, where the URL is usually
+  `http://localhost:3086/mcp`. The plugin README has the full steps.
+- `Unauthorized` (-32001): the token in the user's MCP configuration is missing or
+  wrong. They can print it with `kernl token` (Linux),
+  `/Applications/Kernl.app/Contents/MacOS/kernl token` (macOS) or from
+  `%LOCALAPPDATA%\Kernl\data\.kernel-auth-token` (Windows). Never ask the user to
+  paste the token into the chat.
+- Connection refused: Kernl is not running, or it listens on another host or port
+  than the configured URL.
 - Not installed yet: point to the install instructions at https://lifekernl.com.

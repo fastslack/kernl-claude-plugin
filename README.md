@@ -42,7 +42,14 @@ skills and commands teach Claude how to use it well.
    On Linux use `$(kernl token)`. In other MCP clients, add a Streamable HTTP server
    with that URL and an `Authorization: Bearer <token>` header.
 
-4. **Install this plugin** from the Claude Directory, then run `/kernl-status`.
+4. **Install this plugin** from the Claude Directory, or in Claude Code:
+
+   ```
+   /plugin marketplace add fastslack/kernl-claude-plugin
+   /plugin install kernl@kernl
+   ```
+
+   Then run `/kernl-status`.
 
 ## Where it works
 

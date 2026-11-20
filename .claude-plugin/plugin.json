@@ -1,0 +1,15 @@
+{
+  "name": "kernl",
+  "version": "0.1.0",
+  "description": "Connect Claude to your self-hosted Kernl: tasks, contacts, email, finance, calendar, notes, health and autonomous agent offices over MCP.",
+  "author": {
+    "name": "Matware",
+    "url": "https://lifekernl.com"
+  },
+  "homepage": "https://lifekernl.com",
+  "repository": "https://github.com/fastslack/kernl-claude-plugin",
+  "license": "Apache-2.0",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/fastslack/kernl/blob/main/docs/PRIVACY.md",
+  "keywords": ["kernl", "mcp", "self-hosted", "personal-data", "tasks", "crm", "email", "finance", "agents"]
+}

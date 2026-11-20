@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kernl": {
+      "type": "http",
+      "url": "${KERNL_MCP_URL:-http://localhost:3086/mcp}",
+      "headers": {
+        "Authorization": "Bearer ${KERNL_AUTH_TOKEN:-}"
+      }
+    }
+  }
+}

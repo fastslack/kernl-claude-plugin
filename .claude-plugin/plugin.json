@@ -11,5 +11,13 @@
   "license": "Apache-2.0",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://github.com/fastslack/kernl/blob/main/docs/PRIVACY.md",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Kernl token",
+      "description": "Your Kernl API token. Print it with `kernl token` (Linux), `/Applications/Kernl.app/Contents/MacOS/kernl token` (macOS) or read %LOCALAPPDATA%\\Kernl\\data\\.kernel-auth-token (Windows).",
+      "sensitive": true
+    }
+  },
   "keywords": ["kernl", "mcp", "self-hosted", "personal-data", "tasks", "crm", "email", "finance", "agents"]
 }

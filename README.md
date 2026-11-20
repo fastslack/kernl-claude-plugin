@@ -11,7 +11,7 @@ at your Kernl's MCP endpoint and teaches it how to use it well.
 
 | Part | What it does |
 |---|---|
-| MCP server `kernl` | Streamable HTTP connection to `http://localhost:3086/mcp` (configurable) |
+| MCP server `kernl` | Streamable HTTP connection to `http://localhost:3086/mcp` |
 | Skill `kernl` | How to find the right tool among 100–290, read before writing, confirm risky actions, handle auth errors |
 | Skill `kernl-offices` | Listing, running and tuning agents and offices, answering their questions |
 | `/kernl-briefing [today\|tomorrow\|week]` | Events, due tasks, reminders, inbox and agents waiting on you |
@@ -20,16 +20,12 @@ at your Kernl's MCP endpoint and teaches it how to use it well.
 
 ## Requirements
 
-1. **Kernl running.** Install it with one line (Debian/Ubuntu, Fedora/RHEL, macOS):
+1. **Kernl running** on the same machine, at the default `http://localhost:3086`.
+   Follow the install instructions at [lifekernl.com](https://lifekernl.com) or in
+   the [Kernl repository](https://github.com/fastslack/kernl#readme).
 
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/fastslack/kernl/stable/install.sh | sh
-   ```
-
-   On Windows, use the `.msi` from the [latest release](https://github.com/fastslack/kernl/releases/latest).
-
-2. **Your Kernl token** in the `KERNL_AUTH_TOKEN` environment variable, set before
-   you start Claude. Kernl generates it on first boot; print it with:
+2. **Your Kernl token.** Claude asks for it when you enable the plugin and stores it
+   as a sensitive value. Kernl generates it on first boot; print it with:
 
    | OS | Command |
    |---|---|
@@ -37,16 +33,8 @@ at your Kernl's MCP endpoint and teaches it how to use it well.
    | macOS | `/Applications/Kernl.app/Contents/MacOS/kernl token` |
    | Windows | `type %LOCALAPPDATA%\Kernl\data\.kernel-auth-token` |
 
-   For example, on macOS add this to `~/.zshrc`:
-
-   ```bash
-   export KERNL_AUTH_TOKEN="$(/Applications/Kernl.app/Contents/MacOS/kernl token 2>/dev/null)"
-   ```
-
-   If you run Kernl with `KERNEL_ALLOW_UNAUTH=1` (loopback only), you can skip this.
-
-3. **Optional:** `KERNL_MCP_URL` if Kernl is not at `http://localhost:3086/mcp`
-   (another port, or a Kernl on your LAN behind HTTPS).
+If your Kernl listens on another host or port, add it as your own MCP server
+instead of using this plugin's connection.
 
 ## Install
 
@@ -67,7 +55,7 @@ Claude Code and the Claude desktop app. Claude on the web cannot reach `localhos
 ## Privacy
 
 Your data stays in Kernl. Claude only sees what a tool call returns during the
-conversation. The token never needs to be pasted into a chat.
+conversation. The token is entered in the plugin settings, never in a chat.
 
 ## License
 

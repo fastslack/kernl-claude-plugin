@@ -50,12 +50,12 @@ the set differs per install. Do not guess names or arguments:
 
 ## When the connection fails
 
-- `Unauthorized` (-32001): the token is missing or wrong. The user must set
-  `KERNL_AUTH_TOKEN` to their Kernl token before starting Claude. They can print it
-  with `kernl token` (Linux), `/Applications/Kernl.app/Contents/MacOS/kernl token`
+- `Unauthorized` (-32001): the token is missing or wrong. The user must update the
+  "Kernl token" value in this plugin's settings. They can print it with
+  `kernl token` (Linux), `/Applications/Kernl.app/Contents/MacOS/kernl token`
   (macOS) or from `%LOCALAPPDATA%\Kernl\data\.kernel-auth-token` (Windows). Never ask
   the user to paste the token into the chat.
-- Connection refused: Kernl is not running, or it lives elsewhere. Default is
-  `http://localhost:3086/mcp`; set `KERNL_MCP_URL` for another host or port.
-- Not installed yet: point to https://lifekernl.com or the one-line installer in the
-  README of this plugin.
+- Connection refused: Kernl is not running, or it is not at
+  `http://localhost:3086/mcp`. For another host or port the user adds Kernl as their
+  own MCP server.
+- Not installed yet: point to the install instructions at https://lifekernl.com.

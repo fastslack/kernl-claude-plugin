@@ -1,21 +1,21 @@
 ---
 name: kernl
-description: Use the user's self-hosted Kernl (MCP server "kernl") to read and change their personal data — tasks and projects, reminders, contacts/CRM, email, finance and budgets, calendar events, notes, goals, health. Use whenever the user asks about their own tasks, agenda, inbox, contacts, money, notes or health, or says "in Kernl", "add to my list", "remind me", "what do I have today".
+description: Use the user's self-hosted LifeKernl (MCP server "kernl") to read and change their personal data — tasks and projects, reminders, contacts/CRM, email, finance and budgets, calendar events, notes, goals, health. Use whenever the user asks about their own tasks, agenda, inbox, contacts, money, notes or health, or says "in LifeKernl", "add to my list", "remind me", "what do I have today".
 ---
 
-# Kernl
+# LifeKernl
 
-Kernl is a self-hosted server that exposes the user's life data as MCP tools. The
+LifeKernl is a self-hosted server that exposes the user's life data as MCP tools. The
 user connects it as an MCP server, normally named `kernl`. Every tool name starts
 with `kernel_` (for example `kernel_tasks_create`); in Claude Code they appear
 prefixed by the server, e.g. `mcp__kernl__kernel_tasks_create`.
 
-If no `kernel_` tools are available at all, Kernl is not connected yet: explain the
+If no `kernel_` tools are available at all, LifeKernl is not connected yet: explain the
 setup in "When the connection fails" instead of answering from memory.
 
 ## Finding the right tool
 
-Kernl ships 100+ tools by default and can pass 290 with every module enabled, and
+LifeKernl ships 100+ tools by default and can pass 290 with every module enabled, and
 the set differs per install. Do not guess names or arguments:
 
 1. If the tool you need is not obviously listed, call `kernel_tool_search` with a
@@ -23,7 +23,7 @@ the set differs per install. Do not guess names or arguments:
 2. Before calling a tool whose arguments you are unsure of, call
    `kernel_tool_describe` with its exact name to get the full input schema.
 3. If nothing matches, the module is probably disabled. Say so and point the user
-   to the Kernl dashboard (Extensions) instead of improvising with another tool.
+   to the LifeKernl dashboard (Extensions) instead of improvising with another tool.
 
 ## Common entry points
 
@@ -47,22 +47,22 @@ the set differs per install. Do not guess names or arguments:
 - **Confirm outward or irreversible actions.** Sending an email, deleting anything,
   recording a money movement or a transfer, cancelling an event with attendees:
   show the user exactly what will happen and wait for a clear yes.
-- **Dates.** Kernl stores times in the user's configured timezone. Resolve relative
+- **Dates.** LifeKernl stores times in the user's configured timezone. Resolve relative
   dates ("tomorrow", "next Friday") to an explicit date and say which date you used.
 - **Keep answers short.** Summarize lists (counts, the few items that matter) rather
   than dumping raw tool output.
 
 ## When the connection fails
 
-- No Kernl tools at all: the MCP server is not configured. In Claude Code the user
+- No LifeKernl tools at all: the MCP server is not configured. In Claude Code the user
   adds it with `claude mcp add --transport http --scope user kernl <url> --header
   "Authorization: Bearer <token>"`, where the URL is usually
   `http://localhost:3086/mcp`. The plugin README has the full steps.
 - `Unauthorized` (-32001): the token in the user's MCP configuration is missing or
-  wrong. They can print it with `kernl token` (Linux),
-  `/Applications/Kernl.app/Contents/MacOS/kernl token` (macOS) or from
-  `%LOCALAPPDATA%\Kernl\data\.kernel-auth-token` (Windows). Never ask the user to
+  wrong. They can print it with `lifekernl token` (Linux),
+  `/Applications/LifeKernl.app/Contents/MacOS/lifekernl token` (macOS) or from
+  `%LOCALAPPDATA%\LifeKernl\data\.kernel-auth-token` (Windows). Never ask the user to
   paste the token into the chat.
-- Connection refused: Kernl is not running, or it listens on another host or port
+- Connection refused: LifeKernl is not running, or it listens on another host or port
   than the configured URL.
 - Not installed yet: point to the install instructions at https://lifekernl.com.

@@ -1,11 +1,11 @@
 ---
 name: kernl-offices
-description: Work with Kernl's autonomous agents and offices (teams of agents that run in loops with schedules, chains and triggers). Use when the user asks to list, run, check, create or tune their Kernl agents or offices, answer an agent's question, or see what their agents did.
+description: Work with LifeKernl's autonomous agents and offices (teams of agents that run in loops with schedules, chains and triggers). Use when the user asks to list, run, check, create or tune their LifeKernl agents or offices, answer an agent's question, or see what their agents did.
 ---
 
-# Kernl agents and offices
+# LifeKernl agents and offices
 
-Kernl runs **agents** that call the user's tools on their own. A group of agents
+LifeKernl runs **agents** that call the user's tools on their own. A group of agents
 that cooperate is an **office**, and an office can be packaged and shared as a
 `.kernl` file.
 
@@ -43,9 +43,9 @@ creating it.
 
 ## Rules
 
-- Arguments vary between Kernl versions: call `kernel_tool_describe` before a write
+- Arguments vary between LifeKernl versions: call `kernel_tool_describe` before a write
   call you have not made in this conversation.
 - Deleting an agent (`kernel_agents_delete`) or removing triggers is a change the
   user must approve explicitly.
-- If an agent tool is missing, the agents module may be disabled or the Kernl
+- If an agent tool is missing, the agents module may be disabled or the LifeKernl
   version too old; say so rather than working around it.

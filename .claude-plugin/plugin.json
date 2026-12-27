@@ -1,7 +1,7 @@
 {
   "name": "kernl",
   "version": "0.2.0",
-  "description": "Skills and commands that teach Claude to use your self-hosted Kernl (tasks, contacts, email, finance, calendar, notes, health, agent offices) through its MCP server.",
+  "description": "Skills and commands that teach Claude to use your self-hosted LifeKernl (tasks, contacts, email, finance, calendar, notes, health, agent offices) through its MCP server.",
   "author": {
     "name": "Matware",
     "url": "https://lifekernl.com"
@@ -10,7 +10,7 @@
   "repository": "https://github.com/fastslack/kernl-claude-plugin",
   "license": "Apache-2.0",
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://github.com/fastslack/kernl/blob/main/docs/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/fastslack/lifekernl/blob/main/docs/PRIVACY.md",
   "keywords": [
     "kernl",
     "mcp",

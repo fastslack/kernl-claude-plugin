@@ -1,9 +1,9 @@
 ---
-description: Daily briefing from Kernl — today's events, due tasks, reminders, inbox and agents waiting on you
+description: Daily briefing from LifeKernl — today's events, due tasks, reminders, inbox and agents waiting on you
 argument-hint: "[today|tomorrow|week]"
 ---
 
-Build a short briefing from the user's Kernl for the period "$ARGUMENTS" (default: today).
+Build a short briefing from the user's LifeKernl for the period "$ARGUMENTS" (default: today).
 
 Gather, skipping any source whose tool is not available:
 

@@ -1,6 +1,6 @@
 {
   "name": "kernl",
-  "description": "Official Claude plugin for Kernl, the self-hosted personal life server.",
+  "description": "Official Claude plugin for LifeKernl, the self-hosted personal life server.",
   "owner": {
     "name": "Matware",
     "url": "https://lifekernl.com"
@@ -9,7 +9,7 @@
     {
       "name": "kernl",
       "source": "./",
-      "description": "Connect Claude to your self-hosted Kernl over MCP."
+      "description": "Connect Claude to your self-hosted LifeKernl over MCP."
     }
   ]
 }

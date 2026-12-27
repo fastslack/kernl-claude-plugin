@@ -1,9 +1,9 @@
 ---
-description: Capture something into Kernl as the right thing — task, reminder, event, note or contact
+description: Capture something into LifeKernl as the right thing — task, reminder, event, note or contact
 argument-hint: "<what to capture>"
 ---
 
-Capture this into the user's Kernl: "$ARGUMENTS"
+Capture this into the user's LifeKernl: "$ARGUMENTS"
 
 1. Decide what it is: a task (something to do), a reminder (a nudge at a time), an
    event (something at a time with a place or people), a note (information to keep)
